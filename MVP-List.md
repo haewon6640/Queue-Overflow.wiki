@@ -19,3 +19,4 @@ This stack overflow clone is an online forum application that allows users to as
 ### 6. Up/Downvote Answers (05/17/2022)
 - Logged in users can vote for a question or reply. 
 - The net number of votes will be visible to everyone.
+### 7. Production README (05/19/2022)
