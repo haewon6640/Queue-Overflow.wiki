@@ -1,24 +1,30 @@
 ```js
 {
   entities: {
-    questions: {
+    posts: {
       1: {
         id: 1,
         title: "When should I use Redux for my project?",
         body: "I'm wondering when I should and shouldn't use Redux for my single-page react project",
-        askerId: 25,
+        posterId: 25,
+        parentPostId: null,
+        comments: [1,5,7]
       },
       2: {
         id: 2,
         title: "Am I a bad coder?",
         body: "I never comment my code, is that bad?",
-        askerId: 31,
+        posterId: 31,
+        parentPostId: 1,
+        comments: [2,4,5]
       },
       3: {
         id: 3,
         title: "What tech stack is stack overflow built using?",
         body: "above"
-        askerId: 5,
+        posterId: 5,
+        parentPostId: null,
+        comments: [3,6,9]
       }
     },
     users: {
@@ -30,6 +36,14 @@
         id: 25,
         username: "fighting_bishop",
       }
+    },
+    comments: {
+        1: {
+           id: 1,
+           body: "Redux should be used when your state is large",
+           commenterId: 5,
+           postId: 1,
+        }
     },
     votes: {
         1: {
