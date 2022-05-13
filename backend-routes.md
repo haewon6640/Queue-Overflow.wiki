@@ -14,13 +14,15 @@
 + `POST /api/session` - log in
 + `DELETE /api/session` - log out
 
-### `questions`
-+ `GET /api/questions` - returns relevant questions (filtered by `data`/`params`)
-+ `GET /api/questions/:id` - returns question
-+ `POST /api/questions` - creates a question
-+ `PATCH /api/questions/:id` - edit a question
-+ `DELETE /api/questions/:id` - remove a question
+### `posts`
++ `GET /api/posts` - returns relevant posts (filtered by `data`/`params`)
++ `GET /api/posts/:id` - returns post
++ `POST /api/posts` - creates a post
++ `PATCH /api/posts/:id` - edit a post
++ `DELETE /api/posts/:id` - remove a post
 
+### `comments`
++ `GET /api/comments`
 ### `votes`
-+ `POST /api/votes` - vote for a question
-+ `DELETE /api/votes/:id` - unvote the question
++ `POST /api/votes` - vote for a post
++ `DELETE /api/votes/:id` - unvote the post
