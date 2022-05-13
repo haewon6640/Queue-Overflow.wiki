@@ -39,7 +39,7 @@
 | `id`                | integer   | not null, primary key          |
 | `body`              | text      | not null                       |
 | `commenter_id`      | integer   | not null, indexed, foreign key |
-| `post_id`           | integer   | indexed, foreign key           |
+| `post_id`           | integer   | not null, indexed, foreign key           |
 | `parent_comment_id` | integer   | indexed, foreign key           |
 
 - `commenter_id` references `users`
