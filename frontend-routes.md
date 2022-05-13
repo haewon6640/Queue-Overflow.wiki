@@ -6,15 +6,19 @@
 + `/signup`
   + `SessionForm`
 + `/feed`
-  + `QuestionIndex`
-    + `QuestionIndexItem`
+  + `PostIndex`
+    + `PostIndexItem`
 + `/users/:userId`
   + `ProfileComponent`
-  + `QuestionIndex`
-    + `QuestionIndexItem`
-+ `/questions/new`
-  + `QuestionForm`
-+ `/questions/:questionId`
-  + `QuestionShow`
-+ `/questions/:questionId/edit`
-  + `QuestionForm`
+  + `PostIndex`
+    + `PostIndexItem`
++ `/posts/new`
+  + `PostForm`
++ `/posts/:postId`
+  + `PostShow`
++ `/posts/:postId/edit`
+  + `PostForm`
++ `/comments/new`
+  + `CommentForm`
++ `/comments/:commentId/edit`
+  + `CommentForm`
