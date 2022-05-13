@@ -22,7 +22,9 @@
 + `DELETE /api/posts/:id` - remove a post
 
 ### `comments`
-+ `GET /api/comments`
++ `POST /api/comments` - create a comment
++ `PATCH /api/comments/:id` - edit a comment
+
 ### `votes`
 + `POST /api/votes` - vote for a post
 + `DELETE /api/votes/:id` - unvote the post
