@@ -15,19 +15,37 @@
 - `has_many questions`
 - `has_many votes`
 
-## `questions`
+## `posts`
 
-| column name | data type | details                        |
-|-------------|-----------|--------------------------------|
-| `id`        | integer   | not null, primary key          |
-| `title`     | string    | not null                       |
-| `body`      | text      | not null                       |
-| `asker_id`  | integer   | not null, indexed, foreign key |
+| column name  | data type | details                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, primary key          |
+| `title`      | string    | not null                       |
+| `body`       | text      | not null                       |
+| `poster_id`   | integer   | not null, indexed, foreign key |
+| `parent_post_id`| integer   | indexed, foreign key |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
-- `asker_id` references `users`
-- index on `asker_id`
+- `poster_id` references `users`
+- `parent_post_id` references `posts`
+- index on `poster_id`
+- `belongs_to asker`
+
+## `comments`
+
+| column name         | data type | details                        |
+|---------------------|-----------|--------------------------------|
+| `id`                | integer   | not null, primary key          |
+| `body`              | text      | not null                       |
+| `commenter_id`      | integer   | not null, indexed, foreign key |
+| `post_id`           | integer   | indexed, foreign key           |
+| `parent_comment_id` | integer   | indexed, foreign key           |
+
+- `commenter_id` references `users`
+- `post_id` references `posts`
+- `parent_comment_id` references `comments`
+- index on `commenter_id`,`post_id`,`parent_comment_id`
 - `belongs_to asker`
 
 ## `votes` (up/down vote)
@@ -36,13 +54,13 @@
 |---------------|-----------|--------------------------------|
 | `id`          | integer   | not null, primary key          |
 | `voter_id`    | integer   | not null, indexed, foreign key |
-| `question_id` | integer   | not null, indexed, foreign key |
+| `post_id` | integer   | not null, indexed, foreign key |
 | `vote`        | boolean   | not null                       |
 
 - `voter_id` references `users`
-- `question_id` references `questions`
+- `post_id` references `questions`
 - `vote` is set to `true` when upvoted and `false` when downvoted
-- index on `[:voter_id, :question_id], unique: true`
+- index on `[:voter_id, :post_id], unique: true`
 - `belongs_to question`
 - `belongs to user`
 
